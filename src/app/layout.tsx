@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Inter, Newsreader } from "next/font/google";
 import "./globals.css";
 import { Providers } from "@/components/Providers";
 import { Navbar } from "@/components/layout/Navbar";
@@ -9,40 +9,32 @@ import { Suspense } from "react";
 import { cookies } from "next/headers";
 import { LanguageProvider } from "@/context/LanguageContext";
 
-const inter = Inter({ subsets: ["latin"] });
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
+// Display serif for the consulting pages (headlines only). Variable font, latin subset.
+const newsreader = Newsreader({ subsets: ["latin"], variable: "--font-newsreader", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://gdiconsult.online"),
-  title: "Global Digital Informasi - AI & Software Solutions",
-  description: "Strategic Digital Partner for the Future Economy. AI-driven software and digital solutions tailored to real business needs.",
-  keywords: ["AI", "Software Solutions", "Digital Transformation", "Automation", "GDI"],
-  authors: [{ name: "Global Digital Informasi" }],
+  title: "GDI — independent AI & IT advice",
+  description: "Before you build, buy or automate — get a second opinion. Independent AI & IT advice from PT Global Digital Informasi, Jakarta.",
+  keywords: ["second opinion", "IT consultant Jakarta", "AI consultant Indonesia", "konsultan IT", "konsultan AI", "GDI"],
+  authors: [{ name: "PT Global Digital Informasi" }],
   openGraph: {
-    title: "Global Digital Informasi",
-    description: "Strategic Digital Partner for the Future Economy.",
+    title: "GDI — independent AI & IT advice",
+    description: "Before you build, buy or automate — get a second opinion.",
     url: "https://gdiconsult.online",
     siteName: "GDI",
-    images: [
-      {
-        url: "/gdi-logo.png",
-        width: 800,
-        height: 600,
-      },
-    ],
     locale: "id_ID",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Global Digital Informasi",
-    description: "AI-driven software and digital solutions.",
-    images: ["/gdi-logo.png"],
+    title: "GDI — independent AI & IT advice",
+    description: "Before you build, buy or automate — get a second opinion.",
   },
 };
 
 import { CartProvider } from "@/context/CartContext";
-
-// ... existing imports
 
 export default async function RootLayout({
   children,
@@ -53,7 +45,7 @@ export default async function RootLayout({
   const lang = (cookieStore.get("lang")?.value as "en" | "id") || "en";
 
   return (
-    <html lang="en" className="scroll-smooth" suppressHydrationWarning>
+    <html lang={lang} className={`scroll-smooth ${inter.variable} ${newsreader.variable}`} suppressHydrationWarning>
       <body className={`${inter.className} min-h-screen bg-slate-50 text-slate-900 antialiased`}>
         <Providers>
           <LanguageProvider initialLanguage={lang}>

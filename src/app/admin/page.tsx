@@ -671,11 +671,13 @@ export default function AdminPage() {
                                                 <>
                                                     <td className="px-4 py-4 max-w-[260px]">
                                                         <div className="font-bold text-slate-900 dark:text-white truncate">{String(item.interest).replace(/-/g, " ")}</div>
-                                                        <div className="text-xs text-slate-500 dark:text-slate-400">{item.packageId || "-"}{item.timeline && ` · ${item.timeline}`}</div>
+                                                        {item.interest === "free-verdict"
+                                                            ? <div className="text-xs text-slate-500 dark:text-slate-400 line-clamp-2 whitespace-pre-line" title={item.message || ""}>{item.message}</div>
+                                                            : <div className="text-xs text-slate-500 dark:text-slate-400">{item.packageId || "-"}{item.timeline && ` · ${item.timeline}`}</div>}
                                                     </td>
                                                     <td className="px-4 py-4 max-w-[220px]">
-                                                        <div className="font-medium text-slate-900 dark:text-white truncate" title={item.email}>{item.name} · {item.company}</div>
-                                                        <div className="text-xs text-slate-500 dark:text-slate-400 truncate"><a href={`mailto:${item.email}`} className="hover:text-indigo-600">{item.email}</a> · <a href={`https://wa.me/${String(item.phone).replace(/[^0-9]/g, "")}`} target="_blank" rel="noopener noreferrer" className="hover:text-indigo-600">{item.phone}</a></div>
+                                                        <div className="font-medium text-slate-900 dark:text-white truncate" title={item.email}>{[item.name, item.company].filter(Boolean).join(" · ")}</div>
+                                                        <div className="text-xs text-slate-500 dark:text-slate-400 truncate">{item.email && <><a href={`mailto:${item.email}`} className="hover:text-indigo-600">{item.email}</a> · </>}<a href={`https://wa.me/${String(item.phone).replace(/[^0-9]/g, "")}`} target="_blank" rel="noopener noreferrer" className="hover:text-indigo-600">{item.phone}</a></div>
                                                     </td>
                                                     <td className="hidden md:table-cell px-4 py-4 text-sm text-slate-700 dark:text-slate-300">{item.budget || "-"}</td>
                                                     <td className="px-4 py-4 text-center">

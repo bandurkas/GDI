@@ -8,8 +8,28 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-newsreader), Georgia, "Times New Roman", serif;
+}
+
+/* ── Consulting site ("Second opinion") design tokens — see docs/design/DESIGN_MEMORY.md ── */
+@theme {
+  --color-paper: #f5f2ec;      /* page background: warm paper */
+  --color-paper-2: #ece8df;    /* alternate band */
+  --color-sheet: #ffffff;      /* cards, form, verdict sheet */
+  --color-ink: #141826;        /* headings, dark band (navy-tinted ink, from the logo wordmark) */
+  --color-ink-2: #3b3f46;      /* body text */
+  --color-muted: #686c73;      /* secondary text (4.7:1 on paper) */
+  --color-line: #e0dbd0;       /* hairlines */
+  --color-line-strong: #cbc5b8;
+  /* "go" = the ONE action colour (WhatsApp / submit). Brand blue taken from the GDI logo, deepened for contrast (6.3:1 with white). */
+  --color-go: #1c55d6;
+  --color-go-hover: #1646b4;
+  --color-go-tint: #e7eefc;
+  --color-go-bright: #8fb4ff;  /* action colour on the dark band (ink text on it, 9:1) */
+  --color-change: #93600a;     /* verdict stamp "change" */
+  --color-stop: #ad3920;       /* verdict stamp "stop" */
 }
 
 @media (prefers-color-scheme: dark) {
@@ -140,4 +160,80 @@ body {
 .gdi-dash { background-image: repeating-linear-gradient(90deg, currentColor 0 6px, transparent 6px 12px); height: 1px; }
 @media (prefers-reduced-motion: reduce) {
   .gdi-reveal, .gdi-pop { animation: none; }
+}
+
+/* ── Consulting site components ─────────────────────────────────────────── */
+@layer components {
+  .gdi-wrap { width: 100%; max-width: 1200px; margin-inline: auto; padding-inline: 20px; }
+  @media (min-width: 640px) { .gdi-wrap { padding-inline: 32px; } }
+  @media (min-width: 1024px) { .gdi-wrap { padding-inline: 40px; } }
+
+  .gdi-display {
+    font-family: var(--font-display);
+    font-weight: 500;
+    letter-spacing: -0.022em;
+    line-height: 1.04;
+    text-wrap: balance;
+    font-optical-sizing: auto;
+  }
+  .gdi-h2 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    letter-spacing: -0.018em;
+    line-height: 1.08;
+    text-wrap: balance;
+    font-size: 2rem;
+  }
+  @media (min-width: 768px) { .gdi-h2 { font-size: 2.75rem; } }
+  @media (min-width: 1280px) { .gdi-h2 { font-size: 3.25rem; } }
+
+  .gdi-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+  }
+
+  .gdi-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.625rem;
+    min-height: 56px; padding: 0 1.5rem; border-radius: 12px;
+    font-weight: 600; font-size: 1rem; line-height: 1.2; text-align: center;
+    transition: background-color .15s ease, color .15s ease, border-color .15s ease, transform .15s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .gdi-btn:active { transform: translateY(1px); }
+  .gdi-btn:focus-visible { outline: 3px solid var(--color-go); outline-offset: 3px; }
+  .gdi-dark .gdi-btn:focus-visible { outline-color: var(--color-go-bright); }
+  .gdi-btn-go { background: var(--color-go); color: #fff; box-shadow: inset 0 1px 0 rgb(255 255 255 / .14), 0 10px 24px -14px rgb(28 85 214 / .75); }
+  .gdi-btn-go:hover { background: var(--color-go-hover); }
+  .gdi-btn-bright { background: var(--color-go-bright); color: var(--color-ink); }
+  .gdi-btn-bright:hover { background: #b0caff; }
+  .gdi-btn-ghost { border: 1px solid var(--color-line-strong); color: var(--color-ink); background: transparent; }
+  .gdi-btn-ghost:hover { border-color: var(--color-ink); }
+
+  .gdi-link { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; text-decoration-color: var(--color-line-strong); transition: text-decoration-color .15s ease; }
+  .gdi-link:hover { text-decoration-color: currentColor; }
+
+  .gdi-redact { display: block; height: 9px; border-radius: 3px; background: #e9e5dc; }
+
+  /* horizontal snap rail (pains on phones) */
+  .gdi-rail { display: grid; grid-auto-flow: column; grid-auto-columns: 84%; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 20px; padding-inline: 20px; scrollbar-width: none; overscroll-behavior-x: contain; }
+  .gdi-rail::-webkit-scrollbar { display: none; }
+  .gdi-rail > * { scroll-snap-align: start; }
+  @media (min-width: 640px) { .gdi-rail { grid-auto-columns: 46%; padding-inline: 32px; scroll-padding-inline: 32px; } }
+
+  /* FAQ accordion: native <details> */
+  .gdi-faq summary { list-style: none; cursor: pointer; }
+  .gdi-faq summary::-webkit-details-marker { display: none; }
+  .gdi-faq[open] .gdi-faq-icon { transform: rotate(45deg); }
+  .gdi-faq-icon { transition: transform .2s ease; }
+
+  .gdi-sticky { transform: translateY(110%); transition: transform .25s cubic-bezier(.2,.8,.2,1); }
+  .gdi-sticky[data-show="true"] { transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gdi-sticky, .gdi-faq-icon, .gdi-btn { transition: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
 }

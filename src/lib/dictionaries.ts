@@ -41,6 +41,18 @@ const en = {
         solutions: "Solutions",
         ecosystem: "GDI Solutions Ecosystem"
     },
+    // Navigation + footer of the consulting site ("Second opinion"), 2026-12-25
+    site: {
+        how: "How it works",
+        packages: "Packages",
+        faq: "FAQ",
+        whatsapp: "WhatsApp",
+        account: "Account",
+        tagline: "GDI — independent AI & IT advice",
+        address: "Menara 165, 14th floor, Unit E, Jl. TB Simatupang Kav. 1, Cilandak Timur, Pasar Minggu, Jakarta Selatan",
+        links: { services: "Services", verdict: "Free verdict", checklist: "Checklist", colocation: "Server colocation", privacy: "Privacy", terms: "Terms" },
+        language: "Language",
+    },
     home: {
         heroTitle: "AI Solutions and Data-Center Infrastructure for Growing Businesses",
         heroSubtitle: "Global Digital Informasi helps companies put AI to work and run their servers reliably: from AI strategy, automation and custom software to managed server colocation across multiple data centers in Jakarta.",
@@ -418,6 +430,17 @@ const id: Dictionary = {
     nav: {
         solutions: "Solusi",
         ecosystem: "Ekosistem Solusi GDI"
+    },
+    site: {
+        how: "Cara kerja",
+        packages: "Paket",
+        faq: "FAQ",
+        whatsapp: "WhatsApp",
+        account: "Akun",
+        tagline: "GDI — konsultan AI & IT independen",
+        address: "Menara 165 Lt. 14 Unit E, Jl. TB Simatupang Kav. 1, Cilandak Timur, Pasar Minggu, Jakarta Selatan",
+        links: { services: "Layanan", verdict: "Penilaian gratis", checklist: "Checklist", colocation: "Colocation server", privacy: "Privasi", terms: "Ketentuan" },
+        language: "Bahasa",
     },
     home: {
         heroTitle: "Solusi AI dan Infrastruktur Data Center untuk Bisnis yang Bertumbuh",
